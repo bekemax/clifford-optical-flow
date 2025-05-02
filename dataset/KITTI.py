@@ -3,7 +3,7 @@ import os.path
 import glob
 import numpy as np
 from .listdataset import ListDataset
-from .util import split2list
+from .utils import split2list
 import flow_transforms
 
 try:
