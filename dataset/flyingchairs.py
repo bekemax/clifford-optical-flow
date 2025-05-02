@@ -1,7 +1,7 @@
 import os.path
 import glob
 from .listdataset import ListDataset
-from .util import split2list
+from .utils import split2list
 
 
 def make_dataset_chairs(dir, split=None, split_save_path=None):
