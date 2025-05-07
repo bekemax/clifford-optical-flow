@@ -413,6 +413,7 @@ if device.type == "cuda":
     model = torch.nn.DataParallel(model).to(device)
     cudnn.benchmark = True
 
+# This code works only for parallelized models, saved on cuda
 if pretrained_path:
     network_data = torch.load(pretrained_path)
     ARCHITECTURE = network_data["arch"]
