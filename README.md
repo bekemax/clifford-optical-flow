@@ -2,7 +2,7 @@
 
 This is an original PyTorch implementation of Clifford Optical Flow by Reshin, Gavrilenko and Beketov.
 
-The main idea was to implement [FlowNet](https://arxiv.org/pdf/1504.06852v2) models for predicting optical flow, but using [Clifford Neural Layers](https://arxiv.org/pdf/2209.04934).
+The main idea was to implement [FlowNet](https://arxiv.org/pdf/1504.06852v2) models for predicting optical flow, but using [Clifford Neural Layers](https://arxiv.org/pdf/2209.04934). Code of Clifford layers could be found [here](https://github.com/microsoft/cliffordlayers/tree/main).
 
 The code was inspired from [FlowNetPytorch implementation](https://github.com/ClementPinard/FlowNetPytorch) by [ClementPinard](https://github.com/ClementPinard).
 
@@ -12,11 +12,62 @@ The code provides the ability to train on one of four datasets (with data augmen
  - [**Sintel Clean**](http://sintel.is.tue.mpg.de/)
  - [**Sintel Final**](http://sintel.is.tue.mpg.de/)
 
-## Data Design
+## Data Design:
 
-One of the main tasks was the correct preparation of data; function *compute_clifford_input* provides a solution how to construct an element of a 4-dimensional Clifford algebra from a single RGB image. The first component is a scalar - intensity of each colur channel. The second and third dimensions are components of gradients of each colour channel (thus they are vectors) and are computed using [Sobel operators](https://en.wikipedia.org/wiki/Sobel_operator). Fourth dimension is a bivector and is computed in different ways: magnitude approach, [laplacian](https://en.wikipedia.org/wiki/Discrete_Laplace_operator), zeros or [helicity](https://en.wikipedia.org/wiki/Hydrodynamical_helicity).
+One of the main tasks was the correct preparation of data; function *compute_clifford_input* from dataset/utils.py provides a solution how to construct an element of a 4-dimensional Clifford algebra from a single RGB image. The first component is a scalar - intensity of each colur channel. The second and third dimensions are components of gradients of each colour channel (thus they are vectors) and are computed using [Sobel operators](https://en.wikipedia.org/wiki/Sobel_operator). Fourth dimension is a bivector and is computed in different ways: magnitude approach, [laplacian](https://en.wikipedia.org/wiki/Discrete_Laplace_operator), zeros or [helicity](https://en.wikipedia.org/wiki/Hydrodynamical_helicity).
 
+The prediction of optical flow contains in 2nd and 3rd blades.
 
-Note that all models were saved on cuda and parallelized. If you want to load them - use cuda and code from main.py
+## Model architectures:
+
+- **FlowNetS**
+  - Simple Flow Net from original paper by [Alexey Dosovitskiy](http://lmb.informatik.uni-freiburg.de/people/dosovits/) et al.
+  - Added clifford flag and signature g.
+  - Flag *small* was used to decrease number of parameters since Clifford layers increase the number of parameters by 4 times (but it doesnt actually decrease in sufficient quantity)
+- **FlowNetSS1**
+  - Actually small version of FlowNetS.
+  - Clifford model consists of the same number of parameters as FlowNetS.
+- **FlowNetC**
+  - Correlation version of FlowNet from original paper.
+- **FlowNetCS**
+  - Small version of FlowNetC.
+  - Clifford model consists of the same number of parameters as FlowNetC.
+
+## Trained pipelines:
+
+All models are designed such way that they consists of the same number of parameters.
+
+- **Chairs**
+  - FlowNetS (EPE 2.53)
+  - FlowNetC (EPE 2.39)
+  - FlowNetSS1 Clifford (EPE 2.30)
+- **KITTI**
+  - FlowNetS (EPE 8.08)
+  - FlowNetC (EPE 8.14)
+  - FlowNetSS1 Clifford (EPE 7.00)
+- **Sintel_clean**
+  - FlowNetS (EPE 7.32)
+  - FlowNetC (EPE 7.39)
+  - FlowNetSS1 Clifford Magnitude (EPE 6.54)
+  - FlowNetSS1 Clifford Laplacian (EPE 6.58)
+  - FlowNetSS1 Clifford Zeros (EPE 6.63)
+  - FlowNetSS1 Clifford Cl(1,1) (EPE 6.66)
+  - FlowNetCS Clifford Magnitude (EPE 6.02)
+  - FlowNetSS1 Clifford Helicity (EPE 6.37)
+  - FlowNetSS1 Clifford Mult Helicity (EPE 6.39)
+- **Sintel_final**
+  - FlowNetS (EPE 5.91)
+  - FlowNetC (EPE 6.19)
+  - FlowNetSS1 Clifford Magnitude (EPE 5.55)
+  - FlowNetSS1 Clifford Laplacian (EPE 5.71)
+  - FlowNetSS1 Clifford Zeros (EPE 5.55)
+  - FlowNetSS1 Clifford Cl(1,1) (EPE 5.51)
+  - FlowNetCS Clifford Magnitude (EPE 5.43)
+  - FlowNetSS1 Clifford Helicity (EPE 5.29)
+  - FlowNetSS1 Clifford Mult Helicity (EPE 5.39)
+
+## Trained models
 
 Best checkpoints from all experiments could be found in Releases of this repository.
+
+Note that all models were saved on cuda and parallelized. If you want to load them - use cuda and code from main.py.
