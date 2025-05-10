@@ -14,9 +14,9 @@ The code provides the ability to train on one of four datasets (with data augmen
 
 ## Data Design:
 
-One of the main tasks was the correct preparation of data; function *compute_clifford_input* from dataset/utils.py provides a solution how to construct an element of a 4-dimensional Clifford algebra from a single RGB image. The first component is a scalar - intensity of each colur channel. The second and third dimensions are components of gradients of each colour channel (thus they are vectors) and are computed using [Sobel operators](https://en.wikipedia.org/wiki/Sobel_operator). Fourth dimension is a bivector and is computed in different ways: magnitude approach, [laplacian](https://en.wikipedia.org/wiki/Discrete_Laplace_operator), zeros or [helicity](https://en.wikipedia.org/wiki/Hydrodynamical_helicity).
+One of the main tasks was the correct preparation of data; function *compute_clifford_input* from dataset/utils.py provides a solution how to construct an element of a 4-dimensional Clifford algebra from a single RGB image. The first component is a scalar - intensity of each colour channel. The second and third dimensions are components of gradients of each colour channel (thus they are vectors) and are computed using [Sobel operators](https://en.wikipedia.org/wiki/Sobel_operator). Fourth dimension is a bivector and was computed in different ways: magnitude approach, [laplacian](https://en.wikipedia.org/wiki/Discrete_Laplace_operator), zeros and [helicity](https://en.wikipedia.org/wiki/Hydrodynamical_helicity).
 
-The prediction of optical flow contains in 2nd and 3rd blades.
+The prediction of optical flow in this case contains in 2nd and 3rd blades.
 
 ## Model architectures:
 
@@ -32,6 +32,8 @@ The prediction of optical flow contains in 2nd and 3rd blades.
 - **FlowNetCS**
   - Small version of FlowNetC.
   - Clifford model consists of the same number of parameters as FlowNetC.
+ 
+Clifford layers code does not support the Clifford ConvTranspose2d analogue, so it was decided to use blade-wise Upsample and then Clifford Conv2d. The same idea was used to design Clifford correlation layer - apply correlation function to each blade separately and then concatenate the results.
 
 ## Trained pipelines:
 
