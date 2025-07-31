@@ -21,32 +21,52 @@ from models import FlowNetS, FlowNetC, FlowNetSS1, FlowNetCS
 import datasets
 from multiscaleloss import multiscaleEPE, realEPE
 from utils import flow2rgb, AverageMeter, save_checkpoint, StepLRWithWarmup
+import config
 
 
-split_seed = 123456789
+# Set params from config
+split_seed = config.split_seed
+device = config.device
+DATASET = config.DATASET
+DIV_FLOW = config.DIV_FLOW
+do_transforms = config.do_transforms
+crop_size = config.crop_size
+ADD_BLADES = config.ADD_BLADES
+USE_LAPLACIAN = config.USE_LAPLACIAN
+LAST_BLADE_ZEROS = config.LAST_BLADE_ZEROS
+USE_HELICITY = config.USE_HELICITY
+MULT_HELICITY = config.MULT_HELICITY
+g = config.g
+BATCH_SIZE = config.BATCH_SIZE
+WORKERS = config.WORKERS
+EPOCH_SIZE = config.EPOCH_SIZE
+MULTISCALE_WEIGHTS = config.MULTISCALE_WEIGHTS
+PRINT_FREQ = config.PRINT_FREQ
+BEST_EPE = config.BEST_EPE
+START_EPOCH = config.START_EPOCH
+N_ITER = config.N_ITER
+ARCHITECTURE = config.ARCHITECTURE
+solver = config.solver
+epochs = config.epochs
+lr = config.lr
+pretrained_path = config.pretrained_path
+bias_decay = config.bias_decay
+weight_decay = config.weight_decay
+momentum = config.momentum
+beta = config.beta
+milestones = config.milestones
+evaluate = config.evaluate
+models_dict = config.models_dict
+
+
 if split_seed is not None:
     np.random.seed(split_seed)
-    
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-DATASET = 'sintel_final' # 'KITTY' 'chairs' 'sintel_clean' 'sintel_final'
-DIV_FLOW = 20 # value by which flow will be divided. Original value is 20 but 1 with batchNorm gives good results
-do_transforms = True
-crop_size = (320, 896) # (384, 1024) - full pic sintel/crop (320, 896), 
-                        # (370, 1224) - full pic KITTY/crop (320, 912), 
-                        # (384, 512) - full pic chairs/crop (320, 448)
-ADD_BLADES = True
-USE_LAPLACIAN = False
-LAST_BLADE_ZEROS = False
-USE_HELICITY = False
-MULT_HELICITY = True
-g = [1, 1]
-
+# Prepare transforms
 input_transform = None
 target_transform = None
 co_transform = None
-
 if do_transforms:
     input_transform = transforms.Compose(
         [
@@ -84,6 +104,7 @@ if do_transforms:
         )
 
 
+# Prepare dataset
 # If you already have the split_path, use this code
 # Otherwise set split=0.9 and uncomment split_save_path
 if DATASET == 'KITTY':    
@@ -163,9 +184,7 @@ if DATASET == 'sintel_final':
     )
 
 
-BATCH_SIZE = 8
-WORKERS = 32
-
+# Dataloaders
 train_loader = torch.utils.data.DataLoader(
     train_data,
     batch_size=BATCH_SIZE,
@@ -183,11 +202,7 @@ val_loader = torch.utils.data.DataLoader(
 )
 
 
-EPOCH_SIZE = 0 # means we want full epoch
-MULTISCALE_WEIGHTS = [0.005, 0.01, 0.02, 0.08, 0.32] # training weight for each scale, from highest resolution (flow2) to lowest (flow6)
-PRINT_FREQ = 64 # 100 chairs 2 kitty 8 sintel for bs = 64
-
-
+# Train one epoch
 def train(train_loader, model, optimizer, epoch, train_writer):
     global N_ITER
     
@@ -262,6 +277,7 @@ def train(train_loader, model, optimizer, epoch, train_writer):
     return losses.avg, flow2_EPEs.avg
 
 
+# Val one epoch
 def validate(val_loader, model, epoch, output_writers):
     batch_time = AverageMeter()
     flow2_EPEs = AverageMeter()
@@ -328,6 +344,7 @@ def validate(val_loader, model, epoch, output_writers):
     return flow2_EPEs.avg
 
 
+# Train loop
 def train_loop(start_epoch, epochs):
     global BEST_EPE
     
@@ -363,15 +380,7 @@ def train_loop(start_epoch, epochs):
         )
 
 
-BEST_EPE = -1
-START_EPOCH = 0
-N_ITER = START_EPOCH * len(train_data)
-ARCHITECTURE = 'flownetss1_clifford'
-solver = 'adam'
-epochs = 300
-lr = 0.0001
-
-
+# Save artifacts
 save_path = "{},{},{}epochs{},b{},lr{}".format(
     ARCHITECTURE,
     solver,
@@ -396,17 +405,7 @@ for i in range(3):
     output_writers.append(SummaryWriter(os.path.join(save_path, "test", str(i))))
 
 
-pretrained_path = None
-bias_decay = 0
-weight_decay = 4e-4
-momentum = 0.9
-beta = 0.999
-milestones = [162, 192, 222] # on this epochs lr is devided by 2
-evaluate = False
-models_dict = {'flownets': FlowNetS, 'flownetc': FlowNetC, 'flownets_clifford': FlowNetS, 
-               'flownetc_clifford': FlowNetC, 'flownetcs_clifford': FlowNetCS, 'flownetss1_clifford': FlowNetSS1}
-
-
+# Configure model
 model = models_dict[ARCHITECTURE](clifford=ADD_BLADES, g=g).to(device)
 
 if device.type == "cuda":
@@ -475,4 +474,5 @@ else:
     scheduler.last_epoch = START_EPOCH
 
 
+# Train your model
 train_loop(START_EPOCH, epochs)

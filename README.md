@@ -29,6 +29,7 @@ The prediction of optical flow in this case contains in 2nd and 3rd blades.
   - Clifford model consists of the same number of parameters as FlowNetS.
 - **FlowNetC**
   - Correlation version of FlowNet from original paper.
+  - Added clifford flag and signature g.
 - **FlowNetCS**
   - Small version of FlowNetC.
   - Clifford model consists of the same number of parameters as FlowNetC.
@@ -42,11 +43,19 @@ All models are designed such way that they consists of the same number of parame
 - **Chairs**
   - FlowNetS (EPE 2.53)
   - FlowNetC (EPE 2.39)
-  - FlowNetSS1 Clifford (EPE 2.30)
+  - FlowNetSS1 Clifford Magnitude *(EPE 2.30)*
+  - FlowNetCS Clifford Magnitude **(EPE 1.89)**
+  - FlowNetSS1 Clifford Helicity (EPE 2.32)
 - **KITTI**
   - FlowNetS (EPE 8.08)
   - FlowNetC (EPE 8.14)
-  - FlowNetSS1 Clifford (EPE 7.00)
+  - FlowNetSS1 Clifford Magnitude *(EPE 7.01)*
+  - FlowNetSS1 Clifford Laplacian (EPE 7.54)
+  - FlowNetSS1 Clifford Zeros (EPE 7.51)
+  - FlowNetSS1 Clifford Cl(1,1) (EPE 8.06)
+  - FlowNetCS Clifford Magnitude **(EPE 6.55)**
+  - FlowNetSS1 Clifford Helicity (EPE 7.89)
+  - FlowNetSS1 Clifford Mult Helicity (EPE 8.09)
 - **Sintel_clean**
   - FlowNetS (EPE 7.32)
   - FlowNetC (EPE 7.39)
@@ -54,8 +63,8 @@ All models are designed such way that they consists of the same number of parame
   - FlowNetSS1 Clifford Laplacian (EPE 6.58)
   - FlowNetSS1 Clifford Zeros (EPE 6.63)
   - FlowNetSS1 Clifford Cl(1,1) (EPE 6.66)
-  - FlowNetCS Clifford Magnitude (EPE 6.02)
-  - FlowNetSS1 Clifford Helicity (EPE 6.37)
+  - FlowNetCS Clifford Magnitude **(EPE 6.02)**
+  - FlowNetSS1 Clifford Helicity *(EPE 6.37)*
   - FlowNetSS1 Clifford Mult Helicity (EPE 6.39)
 - **Sintel_final**
   - FlowNetS (EPE 5.91)
@@ -65,7 +74,7 @@ All models are designed such way that they consists of the same number of parame
   - FlowNetSS1 Clifford Zeros (EPE 5.55)
   - FlowNetSS1 Clifford Cl(1,1) (EPE 5.51)
   - FlowNetCS Clifford Magnitude (EPE 5.43)
-  - FlowNetSS1 Clifford Helicity (EPE 5.29)
+  - FlowNetSS1 Clifford Helicity **(EPE 5.29)**
   - FlowNetSS1 Clifford Mult Helicity (EPE 5.39)
 
 ## Trained models
