@@ -1,6 +1,6 @@
 # FlowNetCliffordPytorch
 
-This is an original PyTorch implementation of Clifford Optical Flow by Reshin, Gavrilenko and Beketov.
+This is an original PyTorch implementation of Clifford Optical Flow.
 
 The main idea was to implement [FlowNet](https://arxiv.org/pdf/1504.06852v2) models for predicting optical flow, but using [Clifford Neural Layers](https://arxiv.org/pdf/2209.04934). Code of Clifford layers could be found [here](https://github.com/microsoft/cliffordlayers/tree/main).
 
