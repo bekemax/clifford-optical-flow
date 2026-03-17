@@ -25,11 +25,11 @@ def split2list(images, split, split_save_path, default_split=0.9):
 
 
 def compute_clifford_input(image, use_laplacian=False, last_blade_zeros=False, use_helicity=False, mult_helicity=False):
-    image_batched = image.unsqueeze(0) # Shape: (1, 3, H, W)
-    
-    sobel_x = torch.tensor([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], dtype=torch.float32)
-    sobel_y = torch.tensor([[-1, -2, -1], [0, 0, 0], [1, 2, 1]], dtype=torch.float32)
+    image_batched = image.unsqueeze(0)  # Shape: (1, 3, H, W)
+    dev = image_batched.device
 
+    sobel_x = torch.tensor([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], dtype=torch.float32, device=dev)
+    sobel_y = torch.tensor([[-1, -2, -1], [0, 0, 0], [1, 2, 1]], dtype=torch.float32, device=dev)
     sobel_x = sobel_x.repeat(3, 1, 1, 1)  # Shape: (3, 1, 3, 3)
     sobel_y = sobel_y.repeat(3, 1, 1, 1)  # Shape: (3, 1, 3, 3)
 
@@ -42,12 +42,12 @@ def compute_clifford_input(image, use_laplacian=False, last_blade_zeros=False, u
         grad_mag = torch.sqrt(grads_x**2 + grads_y**2)
         blade3 = grad_mag
     elif use_laplacian:
-        laplacian_kernel = torch.tensor([[0, 1, 0], [1, -4, 1], [0, 1, 0]], dtype=torch.float32)
+        laplacian_kernel = torch.tensor([[0, 1, 0], [1, -4, 1], [0, 1, 0]], dtype=torch.float32, device=dev)
         laplacian_kernel = laplacian_kernel.repeat(3, 1, 1, 1)  # Shape: (3, 1, 3, 3)
         laplacian = F.conv2d(image_batched, laplacian_kernel, padding=1, groups=3).squeeze(0) # Shape: (3, H, W)
         blade3 = laplacian
     elif use_helicity:
-        helicity_kernel = torch.tensor([[1, -1], [-1, 1]], dtype=torch.float32)
+        helicity_kernel = torch.tensor([[1, -1], [-1, 1]], dtype=torch.float32, device=dev)
         helicity_kernel = helicity_kernel.repeat(3, 1, 1, 1)  # Shape: (3, 1, 2, 2)
         helicity = F.conv2d(image_batched, helicity_kernel, padding=1, groups=3).squeeze(0) # Shape: (3, H, W)
         blade3 = helicity[:,:-1,:-1]

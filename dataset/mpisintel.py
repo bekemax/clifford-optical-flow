@@ -2,7 +2,7 @@ import os.path
 import glob
 from .listdataset import ListDataset
 from .utils import split2list
-import flow_transforms
+from flow_transforms import CenterCrop
 
 """
 Dataset routines for MPI Sintel.

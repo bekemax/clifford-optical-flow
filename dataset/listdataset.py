@@ -36,7 +36,9 @@ class ListDataset(data.Dataset):
         loader=default_loader,
         add_blades=False,
         use_laplacian=False,
-        last_blade_zeros=False
+        last_blade_zeros=False,
+        use_helicity=False,
+        mult_helicity=False
     ):
 
         self.root = root
@@ -48,6 +50,8 @@ class ListDataset(data.Dataset):
         self.add_blades = add_blades
         self.use_laplacian = use_laplacian
         self.last_blade_zeros = last_blade_zeros
+        self.use_helicity = use_helicity
+        self.mult_helicity = mult_helicity
 
     def __getitem__(self, index):
         inputs, target = self.path_list[index]
@@ -61,8 +65,20 @@ class ListDataset(data.Dataset):
         if self.target_transform is not None:
             target = self.target_transform(target)
         if self.add_blades:
-            inputs[0] = compute_clifford_input(inputs[0], self.use_laplacian, self.last_blade_zeros)
-            inputs[1] = compute_clifford_input(inputs[1], self.use_laplacian, self.last_blade_zeros)
+            inputs[0] = compute_clifford_input(
+                inputs[0],
+                use_laplacian=self.use_laplacian,
+                last_blade_zeros=self.last_blade_zeros,
+                use_helicity=self.use_helicity,
+                mult_helicity=self.mult_helicity,
+            )
+            inputs[1] = compute_clifford_input(
+                inputs[1],
+                use_laplacian=self.use_laplacian,
+                last_blade_zeros=self.last_blade_zeros,
+                use_helicity=self.use_helicity,
+                mult_helicity=self.mult_helicity,
+            )
         return inputs, target
 
     def __len__(self):

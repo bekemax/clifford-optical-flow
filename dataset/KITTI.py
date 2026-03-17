@@ -4,7 +4,7 @@ import glob
 import numpy as np
 from .listdataset import ListDataset
 from .utils import split2list
-import flow_transforms
+from flow_transforms import CenterCrop
 
 try:
     import cv2
