@@ -1,7 +1,9 @@
 import torch
 import torch.nn as nn
 from torch.nn.init import kaiming_normal_, constant_
-from .utils import conv, predict_flow, deconv, crop_like
+from .utils import conv, predict_flow, deconv, crop_like, CliffordDeconv
+from cliffordlayers.nn.modules.cliffordconv import CliffordConv2d
+from cliffordlayers.nn.modules.batchnorm import CliffordBatchNorm2d
 
 
 class FlowNetS(nn.Module):
