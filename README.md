@@ -82,3 +82,8 @@ All models are designed such way that they consists of the same number of parame
 Best checkpoints from all experiments could be found in Releases of this repository.
 
 Note that all models were saved on cuda and parallelized. If you want to load them - use cuda and code from main.py.
+
+## Additional evaluation (compute-parity and ablations)
+
+- **`evaluation_metrics.py`** — helpers for parameter count, FLOPs (via [thop](https://github.com/ultralytics/thop)), inference runtime, and validation EPE.
+- **`ablation_experiments.ipynb`** — builds a compute-parity table (params / FLOPs / runtime) for all architectures and runs ablation EPE over variants (blade encoding, signature). Saves tables to `tables/compute_parity.csv` and `tables/ablation_epe.csv`. Install `thop` for FLOPs: `pip install thop`.

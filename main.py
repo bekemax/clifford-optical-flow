@@ -15,10 +15,20 @@ import torch.optim
 import torch.utils.data
 import datetime
 from torch.utils.tensorboard import SummaryWriter
-import flow_transforms
+from flow_transforms import (
+    Compose,
+    ArrayToTensor,
+    RandomCrop,
+    RandomVerticalFlip,
+    RandomHorizontalFlip,
+    RandomTranslate,
+    RandomRotate,
+)
 import models
 from models import FlowNetS, FlowNetC, FlowNetSS1, FlowNetCS
-import datasets
+from dataset.flyingchairs import flying_chairs
+from dataset.KITTI import KITTI_noc
+from dataset.mpisintel import mpi_sintel_clean, mpi_sintel_final
 from multiscaleloss import multiscaleEPE, realEPE
 from utils import flow2rgb, AverageMeter, save_checkpoint, StepLRWithWarmup
 import config
@@ -107,7 +117,7 @@ if do_transforms:
 # Prepare dataset
 # If you already have the split_path, use this code
 # Otherwise set split=0.9 and uncomment split_save_path
-if DATASET == 'KITTY':    
+if DATASET == 'KITTY':
     SAVE_PATH = 'KITTY/'
     ROOT = './KITTY/training/'
     split_path = './KITTY/split.txt'
@@ -183,6 +193,8 @@ if DATASET == 'sintel_final':
         mult_helicity=MULT_HELICITY
     )
 
+
+N_ITER = START_EPOCH * len(train_data)
 
 # Dataloaders
 train_loader = torch.utils.data.DataLoader(

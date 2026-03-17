@@ -1,4 +1,5 @@
 import torch
+from models import FlowNetS, FlowNetC, FlowNetSS1, FlowNetCS
 
 
 # util variables
@@ -29,7 +30,7 @@ MULTISCALE_WEIGHTS = [0.005, 0.01, 0.02, 0.08, 0.32] # training weight for each 
 PRINT_FREQ = 64 # 100 chairs 2 kitty 8 sintel for bs = 64
 BEST_EPE = -1
 START_EPOCH = 0
-N_ITER = START_EPOCH * len(train_data)
+N_ITER = 0  # set in main.py after train_data is created
 ARCHITECTURE = 'flownetss1_clifford'
 solver = 'adam'
 epochs = 300
