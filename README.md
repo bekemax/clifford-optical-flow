@@ -22,8 +22,8 @@ Set paths in the dataset loaders / notebooks (default layout: `./Sintel/training
 | Blade | Content |
 |-------|---------|
 | 0 | Per-channel intensity (scalar) |
-| 1 | Sobel (\partial_x) per channel (vector) |
-| 2 | Sobel (\partial_y) per channel (vector) |
+| 1 | Sobel (partial_x) per channel (vector) |
+| 2 | Sobel (partial_y) per channel (vector) |
 | 3 | Pseudoscalar: magnitude, Laplacian, zeros, **helicity**, or **multiplicative helicity** |
 
 Optical flow is read from blades 1 and 2 of the network output.
