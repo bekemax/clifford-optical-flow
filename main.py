@@ -46,7 +46,9 @@ USE_LAPLACIAN = config.USE_LAPLACIAN
 LAST_BLADE_ZEROS = config.LAST_BLADE_ZEROS
 USE_HELICITY = config.USE_HELICITY
 MULT_HELICITY = config.MULT_HELICITY
-g = config.g
+RANDOM_BLADES = getattr(config, "RANDOM_BLADES", None)
+if RANDOM_BLADES is None and getattr(config, "RANDOM_BLADE", None) is not None:
+    RANDOM_BLADES = [config.RANDOM_BLADE]
 BATCH_SIZE = config.BATCH_SIZE
 WORKERS = config.WORKERS
 EPOCH_SIZE = config.EPOCH_SIZE
@@ -133,7 +135,8 @@ if DATASET == 'KITTY':
         use_laplacian=USE_LAPLACIAN,
         last_blade_zeros=LAST_BLADE_ZEROS,
         use_helicity=USE_HELICITY,
-        mult_helicity=MULT_HELICITY
+        mult_helicity=MULT_HELICITY,
+        random_blades=RANDOM_BLADES,
     )
 
 if DATASET == 'chairs':
@@ -152,7 +155,8 @@ if DATASET == 'chairs':
         use_laplacian=USE_LAPLACIAN,
         last_blade_zeros=LAST_BLADE_ZEROS,
         use_helicity=USE_HELICITY,
-        mult_helicity=MULT_HELICITY
+        mult_helicity=MULT_HELICITY,
+        random_blades=RANDOM_BLADES,
     )
     
 if DATASET == 'sintel_clean':
@@ -171,7 +175,8 @@ if DATASET == 'sintel_clean':
         use_laplacian=USE_LAPLACIAN,
         last_blade_zeros=LAST_BLADE_ZEROS,
         use_helicity=USE_HELICITY,
-        mult_helicity=MULT_HELICITY
+        mult_helicity=MULT_HELICITY,
+        random_blades=RANDOM_BLADES,
     )
     
 if DATASET == 'sintel_final':
@@ -190,7 +195,8 @@ if DATASET == 'sintel_final':
         use_laplacian=USE_LAPLACIAN,
         last_blade_zeros=LAST_BLADE_ZEROS,
         use_helicity=USE_HELICITY,
-        mult_helicity=MULT_HELICITY
+        mult_helicity=MULT_HELICITY,
+        random_blades=RANDOM_BLADES,
     )
 
 
@@ -418,7 +424,7 @@ for i in range(3):
 
 
 # Configure model
-model = models_dict[ARCHITECTURE](clifford=ADD_BLADES, g=g).to(device)
+model = models_dict[ARCHITECTURE](clifford=ADD_BLADES, g=config.g).to(device)
 
 if device.type == "cuda":
     model = torch.nn.DataParallel(model).to(device)
@@ -487,4 +493,5 @@ else:
 
 
 # Train your model
-train_loop(START_EPOCH, epochs)
+if __name__ == "__main__":
+    train_loop(START_EPOCH, epochs)
