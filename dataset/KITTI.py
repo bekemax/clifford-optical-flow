@@ -88,12 +88,14 @@ def KITTI_occ(
     use_laplacian=False,
     last_blade_zeros=False,
     use_helicity=False,
-    mult_helicity=False
+    mult_helicity=False,
+    random_blade=None,
+    random_blades=None,
 ):
     train_list, test_list = make_dataset_kitti(root, split, split_save_path, True)
     train_dataset = ListDataset(
         root, train_list, transform, target_transform, co_transform, loader=KITTI_loader, 
-        add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity
+        add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity, random_blade=random_blade, random_blades=random_blades,
     )
     # All test sample are cropped to lowest possible size of KITTI images
     test_dataset = ListDataset(
@@ -107,7 +109,8 @@ def KITTI_occ(
         use_laplacian=use_laplacian,
         last_blade_zeros=last_blade_zeros,
         use_helicity=use_helicity,
-        mult_helicity=mult_helicity
+        mult_helicity=mult_helicity,
+        random_blade=random_blade, random_blades=random_blades,
     )
 
     return train_dataset, test_dataset
@@ -124,12 +127,14 @@ def KITTI_noc(
     use_laplacian=False,
     last_blade_zeros=False,
     use_helicity=False,
-    mult_helicity=False
+    mult_helicity=False,
+    random_blade=None,
+    random_blades=None,
 ):
     train_list, test_list = make_dataset_kitti(root, split, split_save_path, False)
     train_dataset = ListDataset(
         root, train_list, transform, target_transform, co_transform, loader=KITTI_loader, 
-        add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity
+        add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity, random_blade=random_blade, random_blades=random_blades,
     )
     # All test sample are cropped to lowest possible size of KITTI images
     test_dataset = ListDataset(
@@ -143,7 +148,8 @@ def KITTI_noc(
         use_laplacian=use_laplacian,
         last_blade_zeros=last_blade_zeros,
         use_helicity=use_helicity,
-        mult_helicity=mult_helicity
+        mult_helicity=mult_helicity,
+        random_blade=random_blade, random_blades=random_blades,
     )
 
     return train_dataset, test_dataset

@@ -4,7 +4,7 @@ import os.path
 from imageio import imread
 import imageio
 import numpy as np
-from .utils import compute_clifford_input
+from .utils import compute_clifford_input, coerce_random_blade_indices
 
 
 def load_flo(path):
@@ -38,7 +38,9 @@ class ListDataset(data.Dataset):
         use_laplacian=False,
         last_blade_zeros=False,
         use_helicity=False,
-        mult_helicity=False
+        mult_helicity=False,
+        random_blade=None,
+        random_blades=None,
     ):
 
         self.root = root
@@ -52,6 +54,7 @@ class ListDataset(data.Dataset):
         self.last_blade_zeros = last_blade_zeros
         self.use_helicity = use_helicity
         self.mult_helicity = mult_helicity
+        self._random_blades = coerce_random_blade_indices(random_blade, random_blades)
 
     def __getitem__(self, index):
         inputs, target = self.path_list[index]
@@ -71,6 +74,7 @@ class ListDataset(data.Dataset):
                 last_blade_zeros=self.last_blade_zeros,
                 use_helicity=self.use_helicity,
                 mult_helicity=self.mult_helicity,
+                random_blades=self._random_blades,
             )
             inputs[1] = compute_clifford_input(
                 inputs[1],
@@ -78,6 +82,7 @@ class ListDataset(data.Dataset):
                 last_blade_zeros=self.last_blade_zeros,
                 use_helicity=self.use_helicity,
                 mult_helicity=self.mult_helicity,
+                random_blades=self._random_blades,
             )
         return inputs, target
 

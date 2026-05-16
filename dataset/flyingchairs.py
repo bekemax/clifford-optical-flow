@@ -33,14 +33,16 @@ def flying_chairs(
     use_laplacian=False,
     last_blade_zeros=False,
     use_helicity=False,
-    mult_helicity=False
+    mult_helicity=False,
+    random_blade=None,
+    random_blades=None,
 ):
     train_list, test_list = make_dataset_chairs(root, split, split_save_path)
     train_dataset = ListDataset(
         root, train_list, transform, target_transform, co_transform, 
-        add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity
+        add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity, random_blade=random_blade, random_blades=random_blades,
     )
     test_dataset = ListDataset(root, test_list, transform, target_transform, 
-                               add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity)
+                               add_blades=add_blades, use_laplacian=use_laplacian, last_blade_zeros=last_blade_zeros, use_helicity=use_helicity, mult_helicity=mult_helicity, random_blade=random_blade, random_blades=random_blades)
 
     return train_dataset, test_dataset
