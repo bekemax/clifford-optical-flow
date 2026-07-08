@@ -124,6 +124,14 @@ On Sintel Final, paired Wilcoxon on 50 fixed validation batches shows Helicity a
 
 **Blade stress test (Sintel Final, helicity baseline):** randomizing any one of blades 1–3 or switching to \(Cl(0,2)\) significantly hurts EPE vs. full helicity input; multi-blade noise protocols are in `sintel_signature_blade_experiments_new.ipynb`.
 
+**TLDR:**
+| Dataset | FlowNetS | FlowNetC | Our best |
+|----------|---------|---------|---------|
+|FlyingChairs|2.53|2.39|**1.89**|
+|KITTI|8.08|8.14|**6.55**|
+|Sintel Clean|7.32|7.39|**6.02**|
+|Sintel Final|5.91|6.19|**5.29**|
+
 ## Checkpoints
 
 **There is no `models_checkpoints/` directory in the git repository.** Checkpoint files are too large for normal GitHub file upload; all trained `.pth.tar` weights are published as **GitHub Release** assets instead.
