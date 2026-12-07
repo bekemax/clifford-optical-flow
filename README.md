@@ -6,6 +6,14 @@ PyTorch implementation of **ClifFlowNet**: a modification of FlowNet [(arxiv.org
 
 The **GitHub repository** contains training/evaluation code and Jupyter notebooks (ablations, MPI-Sintel Final **input-blade stress tests**, Wilcoxon analysis). It does **not** include trained weights, LaTeX sources, or figure assets—those are kept locally / distributed separately (see below).
 
+**Endpoint error (EPE) results:**
+| Dataset | FlowNetS | FlowNetC | Our best |
+|----------|---------|---------|---------|
+|FlyingChairs|2.53|2.39|**1.89**|
+|KITTI|8.08|8.14|**6.55**|
+|Sintel Clean|7.32|7.39|**6.02**|
+|Sintel Final|5.91|6.19|**5.29**|
+
 ## Datasets
 
 Training is supported on:
@@ -125,14 +133,6 @@ Summary from the main training runs (see tables in the paper/thesis for ablation
 On Sintel Final, paired Wilcoxon on 50 fixed validation batches shows Helicity and several other Clifford encodings significantly beat Magnitude; see `sintel_final_clifford_pairwise_wilcoxon.ipynb` and thesis Table on intra-Clifford comparisons.
 
 **Blade stress test (Sintel Final, helicity baseline):** randomizing any one of blades 1–3 or switching to \(Cl(0,2)\) significantly hurts EPE vs. full helicity input; multi-blade noise protocols are in `sintel_signature_blade_experiments_new.ipynb`.
-
-**TLDR:**
-| Dataset | FlowNetS | FlowNetC | Our best |
-|----------|---------|---------|---------|
-|FlyingChairs|2.53|2.39|**1.89**|
-|KITTI|8.08|8.14|**6.55**|
-|Sintel Clean|7.32|7.39|**6.02**|
-|Sintel Final|5.91|6.19|**5.29**|
 
 ## Checkpoints
 
