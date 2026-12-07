@@ -1,6 +1,8 @@
 # FlowNetCliffordPytorch
 
-PyTorch implementation of **ClifFlowNet**: [FlowNet](https://arxiv.org/pdf/1504.06852v2)-style optical flow with [Clifford neural layers](https://arxiv.org/pdf/2209.04934) ([microsoft/cliffordlayers](https://github.com/microsoft/cliffordlayers)). Training code is adapted from [FlowNetPytorch](https://github.com/ClementPinard/FlowNetPytorch) (Clement Pinard).
+![schematic](schematic.png)
+
+PyTorch implementation of **ClifFlowNet**: a modification of FlowNet [(arxiv.org/abs/1504.06852)](https://arxiv.org/abs/1504.06852) model for optical flow estimation with **Clifford neural layers** [(arxiv.org/abs/2209.04934)](https://arxiv.org/abs/2209.04934) ([microsoft/cliffordlayers](https://github.com/microsoft/cliffordlayers)). Training code is adapted from [FlowNetPytorch](https://github.com/ClementPinard/FlowNetPytorch) (Clement Pinard).
 
 The **GitHub repository** contains training/evaluation code and Jupyter notebooks (ablations, MPI-Sintel Final **input-blade stress tests**, Wilcoxon analysis). It does **not** include trained weights, LaTeX sources, or figure assets—those are kept locally / distributed separately (see below).
 
