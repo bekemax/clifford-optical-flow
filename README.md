@@ -1,4 +1,4 @@
-# FlowNetCliffordPytorch
+# ClifFlowNet
 
 ![schematic](schematic.png)
 
